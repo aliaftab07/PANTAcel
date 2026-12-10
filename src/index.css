@@ -1,0 +1,43 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    letter-spacing: -0.005em;
+  }
+
+  h1, .font-luxury {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  h2, h3, h4 {
+    font-family: var(--font-sans);
+    letter-spacing: -0.015em;
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer utilities {
+  .luxury-surface {
+    @apply bg-white dark:bg-[#0B1220] border border-slate-200/80 dark:border-white/[0.08] shadow-[0_1px_2px_rgba(11,18,32,0.03)] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)];
+  }
+
+  .luxury-btn-primary {
+    @apply bg-[#0B1220] hover:bg-[#162238] text-[#F8FAFC] dark:bg-[#C6A15B] dark:hover:bg-[#D4B06C] dark:text-[#050912] font-semibold transition-all duration-150;
+  }
+
+  .luxury-btn-accent {
+    @apply bg-[#B58E43] hover:bg-[#9E7A34] text-white dark:bg-[#C6A15B] dark:hover:bg-[#D4B06C] dark:text-[#050912] font-semibold transition-all duration-150;
+  }
+}
